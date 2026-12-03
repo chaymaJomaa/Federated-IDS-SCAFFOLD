@@ -1,0 +1,74 @@
+{
+    "method": "Federated Z-score standardization",
+    "number_of_agents": 3,
+    "training_samples_used": 788719,
+    "number_of_features": 78,
+    "constant_features": [
+        "Bwd PSH Flags",
+        "Fwd URG Flags",
+        "Bwd URG Flags",
+        "CWE Flag Count",
+        "Fwd Byts/b Avg",
+        "Fwd Pkts/b Avg",
+        "Fwd Blk Rate Avg",
+        "Bwd Byts/b Avg",
+        "Bwd Pkts/b Avg",
+        "Bwd Blk Rate Avg"
+    ],
+    "validation_used_for_fit": false,
+    "test_used_for_fit": false,
+    "maximum_mean_error": 1.778445792345183e-08,
+    "maximum_std_error": 4.051397439752691e-08,
+    "partitions": [
+        {
+            "partition": "agent_1_train",
+            "rows": 270362,
+            "features": 78,
+            "dtype": "float32",
+            "finite_values": true
+        },
+        {
+            "partition": "agent_1_val",
+            "rows": 23970,
+            "features": 78,
+            "dtype": "float32",
+            "finite_values": true
+        },
+        {
+            "partition": "agent_2_train",
+            "rows": 226135,
+            "features": 78,
+            "dtype": "float32",
+            "finite_values": true
+        },
+        {
+            "partition": "agent_2_val",
+            "rows": 24127,
+            "features": 78,
+            "dtype": "float32",
+            "finite_values": true
+        },
+        {
+            "partition": "agent_3_train",
+            "rows": 292222,
+            "features": 78,
+            "dtype": "float32",
+            "finite_values": true
+        },
+        {
+            "partition": "agent_3_val",
+            "rows": 23589,
+            "features": 78,
+            "dtype": "float32",
+            "finite_values": true
+        },
+        {
+            "partition": "global_test",
+            "rows": 184346,
+            "features": 78,
+            "dtype": "float32",
+            "finite_values": true
+        }
+    ],
+    "execution_time_seconds": 2.31
+}

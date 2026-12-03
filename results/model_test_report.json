@@ -1,0 +1,19 @@
+{
+    "model": "MLP",
+    "algorithm": "SCAFFOLD",
+    "input_features": 68,
+    "output_classes": 3,
+    "trainable_parameters": 17667,
+    "optimizer": "SGD",
+    "learning_rate": 0.01,
+    "batch_size": 1024,
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "initial_loss": 0.9076725244522095,
+    "peak_gpu_memory_mb": 19.46,
+    "forward_test": true,
+    "backward_test": true,
+    "scaffold_correction_test": true,
+    "parameter_update_test": true,
+    "prediction_test": true
+}

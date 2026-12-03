@@ -1,0 +1,37 @@
+{
+    "original_rows": 1048575,
+    "original_columns": 80,
+    "removed_columns": [
+        "Timestamp"
+    ],
+    "invalid_labels_removed": 0,
+    "missing_cells": 2277,
+    "non_numeric_cells": 0,
+    "infinite_cells": 5371,
+    "invalid_feature_rows_removed": 3824,
+    "duplicates_removed": 0,
+    "conflicting_rows_removed": 0,
+    "duplicates_detected": 373970,
+    "duplicates_by_class": {
+        "FTP-BruteForce": 193301,
+        "SSH-Bruteforce": 93541,
+        "Benign": 87128
+    },
+    "conflicting_unique_rows_detected": 14,
+    "final_rows": 1044751,
+    "final_columns": 79,
+    "number_of_features": 78,
+    "total_removed_rows": 3824,
+    "retention_percentage": 99.6353,
+    "distribution_before": {
+        "Benign": 667626,
+        "FTP-BruteForce": 193360,
+        "SSH-Bruteforce": 187589
+    },
+    "distribution_after": {
+        "Benign": 663808,
+        "FTP-BruteForce": 193354,
+        "SSH-Bruteforce": 187589
+    },
+    "execution_time_seconds": 35.14
+}

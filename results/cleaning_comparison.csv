@@ -1,0 +1,4 @@
+Class,Before,After,Removed
+Benign,667626,663808,3818
+FTP-BruteForce,193360,193354,6
+SSH-Bruteforce,187589,187589,0

@@ -1,0 +1,4 @@
+,original_count,cleaned_count,retained_percent
+Benign,667626,524735,78.59714870301636
+FTP-BruteForce,193360,46,0.023789822093504345
+SSH-Bruteforce,187589,94041,50.131404293428716

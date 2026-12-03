@@ -1,0 +1,36 @@
+{
+    "version": "V2",
+    "original_rows": 1048575,
+    "invalid_dates_removed": 5,
+    "invalid_labels_removed": 0,
+    "invalid_numeric_rows_removed": 3824,
+    "valid_numeric_rows": 1044746,
+    "duplicate_rows_removed": 425910,
+    "conflicting_profiles": 7,
+    "conflicting_unique_rows_removed": 14,
+    "final_rows": 618822,
+    "retained_percent": 59.01552106430155,
+    "num_features": 77,
+    "class_distribution": {
+        "Benign": 524735,
+        "SSH-Bruteforce": 94041,
+        "FTP-BruteForce": 46
+    },
+    "removed_features": [
+        "Timestamp",
+        "Dst Port"
+    ],
+    "constant_features_audit": [
+        "Bwd PSH Flags",
+        "Fwd URG Flags",
+        "Bwd URG Flags",
+        "CWE Flag Count",
+        "Fwd Byts/b Avg",
+        "Fwd Pkts/b Avg",
+        "Fwd Blk Rate Avg",
+        "Bwd Byts/b Avg",
+        "Bwd Pkts/b Avg",
+        "Bwd Blk Rate Avg"
+    ],
+    "execution_time_seconds": 26.19246709998697
+}

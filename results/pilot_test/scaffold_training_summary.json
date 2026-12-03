@@ -1,0 +1,12 @@
+{
+    "algorithm": "SCAFFOLD",
+    "num_agents": 3,
+    "configured_rounds": 2,
+    "completed_rounds": 2,
+    "local_steps": 5,
+    "local_lr": 0.01,
+    "global_lr": 1.0,
+    "execution_time_seconds": 33.39532389998203,
+    "upload_bytes": 848016,
+    "download_bytes": 1696032
+}

@@ -1,0 +1,48 @@
+
+# Python environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Datasets
+data/
+*.csv
+*.npz
+*.npy
+*.parquet
+*.zip
+
+# Keep scientific CSV results
+!results/**/*.csv
+
+# Model checkpoints
+models/
+*.pth
+*.pt
+*.pkl
+
+# Local experiment backups
+experiments/
+
+# Sensitive information
+.env
+.env.*
+*.key
+*.pem
+credentials.json
+
+# IDE
+.vscode/
+.idea/
+
+# Temporary files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

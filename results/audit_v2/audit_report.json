@@ -1,0 +1,25 @@
+{
+    "original_rows": 1048575,
+    "valid_rows": 1044751,
+    "unique_profiles": 670774,
+    "conflicting_profiles": 7,
+    "conflicting_rows": 169775,
+    "strict_cleaning_rows": 670767,
+    "constant_features": [
+        "Bwd PSH Flags",
+        "Fwd URG Flags",
+        "Bwd URG Flags",
+        "CWE Flag Count",
+        "Fwd Byts/b Avg",
+        "Fwd Pkts/b Avg",
+        "Fwd Blk Rate Avg",
+        "Bwd Byts/b Avg",
+        "Bwd Pkts/b Avg",
+        "Bwd Blk Rate Avg"
+    ],
+    "class_distribution_after_deduplication": {
+        "Benign": 576680,
+        "SSH-Bruteforce": 94041,
+        "FTP-BruteForce": 46
+    }
+}

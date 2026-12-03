@@ -1,0 +1,131 @@
+[
+    {
+        "agent_id": 1,
+        "properties": {
+            "agent_id": 1,
+            "algorithm": "SCAFFOLD",
+            "train_samples": 270362,
+            "validation_samples": 23970,
+            "device": "cuda"
+        },
+        "first_round": {
+            "agent_id": 1,
+            "round": 1,
+            "train_loss": 0.8281590700149536,
+            "train_accuracy": 0.7248046875,
+            "local_steps": 5,
+            "processed_samples": 5120,
+            "delta_weight_norm": 0.09935240987644291,
+            "delta_control_norm": 1.9870481986774453,
+            "training_time": 1.7341960999765433,
+            "upload_bytes": 141336
+        },
+        "second_round": {
+            "agent_id": 1,
+            "round": 2,
+            "train_loss": 0.9025032758712769,
+            "train_accuracy": 0.6826171875,
+            "local_steps": 5,
+            "processed_samples": 5120,
+            "delta_weight_norm": 0.0150452969197333,
+            "delta_control_norm": 0.3009059380019248,
+            "training_time": 0.042516699992120266,
+            "upload_bytes": 141336
+        },
+        "validation_loss": 0.8865605474861155,
+        "validation_metrics": {
+            "agent_id": 1,
+            "accuracy": 0.6460575719649562,
+            "precision_macro": 0.3137791492111208,
+            "recall_macro": 0.3909432533248069,
+            "f1_macro": 0.34746433114851527
+        },
+        "test_passed": true
+    },
+    {
+        "agent_id": 2,
+        "properties": {
+            "agent_id": 2,
+            "algorithm": "SCAFFOLD",
+            "train_samples": 226135,
+            "validation_samples": 24127,
+            "device": "cuda"
+        },
+        "first_round": {
+            "agent_id": 2,
+            "round": 1,
+            "train_loss": 0.8208641648292542,
+            "train_accuracy": 0.678515625,
+            "local_steps": 5,
+            "processed_samples": 5120,
+            "delta_weight_norm": 0.10315338797233041,
+            "delta_control_norm": 2.0630677614168995,
+            "training_time": 0.04746820003492758,
+            "upload_bytes": 141336
+        },
+        "second_round": {
+            "agent_id": 2,
+            "round": 2,
+            "train_loss": 0.9042453050613404,
+            "train_accuracy": 0.627734375,
+            "local_steps": 5,
+            "processed_samples": 5120,
+            "delta_weight_norm": 0.016597515211718816,
+            "delta_control_norm": 0.3319503056558442,
+            "training_time": 0.0401679000351578,
+            "upload_bytes": 141336
+        },
+        "validation_loss": 0.8985399040753098,
+        "validation_metrics": {
+            "agent_id": 2,
+            "accuracy": 0.6173166991337505,
+            "precision_macro": 0.23286429018136334,
+            "recall_macro": 0.2804737962073706,
+            "f1_macro": 0.2544612729897577
+        },
+        "test_passed": true
+    },
+    {
+        "agent_id": 3,
+        "properties": {
+            "agent_id": 3,
+            "algorithm": "SCAFFOLD",
+            "train_samples": 292222,
+            "validation_samples": 23589,
+            "device": "cuda"
+        },
+        "first_round": {
+            "agent_id": 3,
+            "round": 1,
+            "train_loss": 0.8273810148239136,
+            "train_accuracy": 0.73125,
+            "local_steps": 5,
+            "processed_samples": 5120,
+            "delta_weight_norm": 0.1094547402281571,
+            "delta_control_norm": 2.189094804981994,
+            "training_time": 0.05337930005043745,
+            "upload_bytes": 141336
+        },
+        "second_round": {
+            "agent_id": 3,
+            "round": 2,
+            "train_loss": 0.9148950815200806,
+            "train_accuracy": 0.651171875,
+            "local_steps": 5,
+            "processed_samples": 5120,
+            "delta_weight_norm": 0.017530191878179377,
+            "delta_control_norm": 0.3506038351527468,
+            "training_time": 0.046303899958729744,
+            "upload_bytes": 141336
+        },
+        "validation_loss": 0.9011469590385457,
+        "validation_metrics": {
+            "agent_id": 3,
+            "accuracy": 0.6193564797151214,
+            "precision_macro": 0.23758415455166357,
+            "recall_macro": 0.27512569911304446,
+            "f1_macro": 0.25498049687164587
+        },
+        "test_passed": true
+    }
+]

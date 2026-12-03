@@ -1,0 +1,8 @@
+partition,rows,target_percentage,actual_percentage,unique_groups,Benign,FTP-BruteForce,SSH-Bruteforce,unique_groups_per_class
+agent_1_train,270362,24.0,25.8781,147027,159314,66027,45021,"{'Benign': 135004, 'FTP-BruteForce': 4, 'SSH-Bruteforce': 12020}"
+agent_1_val,23970,2.666666666666667,2.2943,17079,17702,1265,5003,"{'Benign': 13164, 'FTP-BruteForce': 3, 'SSH-Bruteforce': 3912}"
+agent_2_train,226135,24.0,21.6449,170485,159314,21800,45021,"{'Benign': 135004, 'FTP-BruteForce': 16, 'SSH-Bruteforce': 35468}"
+agent_2_val,24127,2.666666666666667,2.3094,17968,17701,1423,5003,"{'Benign': 14106, 'FTP-BruteForce': 3, 'SSH-Bruteforce': 3859}"
+agent_3_train,292222,24.0,27.9705,137990,159314,87887,45021,"{'Benign': 135005, 'FTP-BruteForce': 4, 'SSH-Bruteforce': 2982}"
+agent_3_val,23589,2.666666666666667,2.2579,19794,17701,886,5002,"{'Benign': 15322, 'FTP-BruteForce': 3, 'SSH-Bruteforce': 4469}"
+global_test,184346,20.0,17.645,160431,132762,14066,37518,"{'Benign': 129075, 'FTP-BruteForce': 20, 'SSH-Bruteforce': 31338}"

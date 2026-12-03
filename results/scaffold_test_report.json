@@ -1,0 +1,17 @@
+{
+    "algorithm": "SCAFFOLD",
+    "agent": 1,
+    "device": "cuda",
+    "local_steps": 5,
+    "learning_rate": 0.01,
+    "delta_weight_norm": 0.10061176409875214,
+    "delta_control_norm": 2.0122352814179187,
+    "control_update_test": true,
+    "metrics": {
+        "train_loss": 0.829944622516632,
+        "train_accuracy": 0.7310546875,
+        "local_steps": 5,
+        "processed_samples": 5120
+    },
+    "execution_time_seconds": 1.5771392000024207
+}

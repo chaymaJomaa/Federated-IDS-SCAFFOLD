@@ -1,0 +1,28 @@
+{
+    "total_rows": 1044751,
+    "total_unique_groups": 670774,
+    "mixed_label_groups": 7,
+    "classes": [
+        {
+            "class": "Benign",
+            "total_rows": 663808,
+            "unique_groups": 576680,
+            "largest_group": 1565,
+            "largest_group_percentage": 0.2358
+        },
+        {
+            "class": "FTP-BruteForce",
+            "total_rows": 193354,
+            "unique_groups": 53,
+            "largest_group": 87297,
+            "largest_group_percentage": 45.1488
+        },
+        {
+            "class": "SSH-Bruteforce",
+            "total_rows": 187589,
+            "unique_groups": 94048,
+            "largest_group": 41959,
+            "largest_group_percentage": 22.3675
+        }
+    ]
+}

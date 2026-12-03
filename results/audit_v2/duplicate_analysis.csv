@@ -1,0 +1,4 @@
+label,observations,unique_profiles,repeated_profiles,repetition_percent
+Benign,663808,576680,87128,13.125482067103741
+FTP-BruteForce,193354,53,193301,99.97258913702328
+SSH-Bruteforce,187589,94048,93541,49.864864144486084

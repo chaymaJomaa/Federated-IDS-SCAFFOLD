@@ -1,0 +1,8 @@
+partition,samples,features,invalid_values,Benign,FTP-BruteForce,SSH-Bruteforce
+agent_1_train,196833,67,0,183657.0,10.0,13166.0
+agent_1_val,20628,67,0,17491.0,2.0,3135.0
+agent_2_train,129952,67,0,110194.0,10.0,19748.0
+agent_2_val,20628,67,0,17491.0,2.0,3135.0
+agent_3_train,106387,67,0,73463.0,10.0,32914.0
+agent_3_val,20627,67,0,17491.0,2.0,3134.0
+global_test,123767,67,0,,,

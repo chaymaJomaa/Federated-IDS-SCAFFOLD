@@ -1,4 +1,3 @@
-
 from pathlib import Path
 import json
 import numpy as np
@@ -16,6 +15,7 @@ from flwr.common import (
 from model import IDSModel
 
 from data_utils import get_input_dim
+import data_utils_v2
 
 from scaffold_optimizer import (
     clone_parameters,
@@ -38,7 +38,10 @@ class ScaffoldStrategy(Strategy):
         num_agents=3,
         local_steps=250,
         local_lr=0.01,
-        global_lr=1.0
+        global_lr=1.0,
+        data_version="v1",
+        imbalance_mode="weighted_loss",
+        run_id=None
     ):
 
         super().__init__()
@@ -54,6 +57,17 @@ class ScaffoldStrategy(Strategy):
         if local_lr <= 0 or global_lr <= 0:
             raise ValueError("Learning rate invalide.")
 
+        if data_version not in ("v1", "v2"):
+            raise ValueError("Version invalide.")
+        if imbalance_mode not in ("weighted_loss", "weighted_sampling"):
+            raise ValueError("Mode invalide.")
+        if data_version == "v2" and num_agents != 3:
+            raise ValueError("V2 contient exactement trois agents.")
+        self.data_version = data_version
+        self.imbalance_mode = imbalance_mode if data_version == "v2" else "standard"
+        self.input_dim = (data_utils_v2.get_input_dim() if data_version == "v2" else get_input_dim())
+        if data_version == "v2" and self.input_dim != 67:
+            raise ValueError("Dimension V2 inattendue.")
         self.num_agents = num_agents
         self.local_steps = local_steps
         self.local_lr = local_lr
@@ -61,6 +75,16 @@ class ScaffoldStrategy(Strategy):
 
         self.models_dir = ROOT / "models"
         self.results_dir = ROOT / "results"
+        if data_version == "v2":
+            self.models_dir = self.models_dir / "v2" / imbalance_mode
+            self.results_dir = self.results_dir / "v2" / imbalance_mode
+        if run_id is not None:
+            if not run_id or not all(c.isalnum() or c in "_-" for c in run_id):
+                raise ValueError("Identifiant de run invalide.")
+            self.models_dir = self.models_dir / run_id
+            self.results_dir = self.results_dir / run_id
+            if self.models_dir.exists() or self.results_dir.exists():
+                raise FileExistsError("Run deja existant : choisir un autre --run-id.")
 
         self.models_dir.mkdir(
             parents=True, exist_ok=True
@@ -76,7 +100,7 @@ class ScaffoldStrategy(Strategy):
         # Le GPU est reserve aux agents.
 
         self.model = IDSModel(
-            input_dim=get_input_dim(),
+            input_dim=self.input_dim,
             num_classes=3
         )
 
@@ -110,6 +134,9 @@ class ScaffoldStrategy(Strategy):
         print("Local steps :", self.local_steps)
         print("Local LR :", self.local_lr)
         print("Global LR :", self.global_lr)
+        print("Version :", self.data_version)
+        print("Mode :", self.imbalance_mode)
+        print("Caracteristiques :", self.input_dim)
         print("Tenseurs :", self.n_tensors)
         print("Controle global initialise a zero.")
 
@@ -170,6 +197,8 @@ class ScaffoldStrategy(Strategy):
 
         config = {
 
+            "data_version": self.data_version,
+            "imbalance_mode": self.imbalance_mode,
             "server_round":
                 int(server_round),
 
@@ -293,6 +322,12 @@ class ScaffoldStrategy(Strategy):
                     )
 
             metrics = dict(fit_res.metrics)
+            if self.data_version == "v2":
+                if metrics.get("data_version") != "v2" or metrics.get("imbalance_mode") != self.imbalance_mode:
+                    raise RuntimeError("Version ou mode client incompatible.")
+                expected_sizes = {1: 196833, 2: 129952, 3: 106387}
+                if fit_res.num_examples != expected_sizes.get(int(metrics["agent_id"])):
+                    raise RuntimeError("Effectif Train V2 incompatible.")
 
             agent_id = int(
                 metrics["agent_id"]
@@ -588,7 +623,7 @@ class ScaffoldStrategy(Strategy):
 
         evaluate_ins = EvaluateIns(
             parameters,
-            {"server_round": int(server_round)}
+            {"server_round": int(server_round), "data_version": self.data_version, "imbalance_mode": self.imbalance_mode}
         )
 
         payload_bytes = sum(
@@ -690,6 +725,56 @@ class ScaffoldStrategy(Strategy):
                 mean_recall
         }
 
+        if not self.history or self.history[-1]["round"] != server_round:
+            raise RuntimeError("Round de validation inattendu.")
+
+        if self.data_version == "v2":
+            cm = np.zeros((3, 3), dtype=np.int64)
+            seen = set()
+            expected_support = {1: [17491, 2, 3135], 2: [17491, 2, 3135], 3: [17491, 2, 3134]}
+            for proxy, res in results:
+                m = res.metrics
+                aid = int(m["agent_id"])
+                if aid in seen or self.client_identities.get(proxy.cid) != aid:
+                    raise RuntimeError("Identite de validation incompatible.")
+                seen.add(aid)
+                if m.get("data_version") != "v2" or m.get("imbalance_mode") != self.imbalance_mode:
+                    raise RuntimeError("Mode de validation incompatible.")
+                local_cm = np.array([[m[f"cm_{i}_{j}"] for j in range(3)] for i in range(3)])
+                if not np.issubdtype(local_cm.dtype, np.integer) or (local_cm < 0).any():
+                    raise ValueError("Matrice de confusion invalide.")
+                if local_cm.sum() != res.num_examples or not np.array_equal(local_cm.sum(axis=1), expected_support[aid]):
+                    raise ValueError("Effectifs de validation V2 incompatibles.")
+                cm += local_cm
+            if total_samples != 61883 or not np.array_equal(cm.sum(axis=1), [52473, 6, 9404]):
+                raise RuntimeError("Distribution globale V2 incompatible.")
+            tp = np.diag(cm).astype(np.float64)
+            support = cm.sum(axis=1)
+            predicted = cm.sum(axis=0)
+            recall = np.divide(tp, support, out=np.zeros(3), where=support > 0)
+            precision = np.divide(tp, predicted, out=np.zeros(3), where=predicted > 0)
+            f1 = np.divide(2 * precision * recall, precision + recall, out=np.zeros(3), where=(precision + recall) > 0)
+            metrics.update({
+                "validation_accuracy": float(tp.sum() / cm.sum()),
+                "balanced_accuracy": float(recall.mean()),
+                "macro_f1": float(f1.mean()),
+                "macro_precision": float(precision.mean()),
+                "recall_ftp": float(recall[1]),
+                "precision_ftp": float(precision[1]),
+                "f1_ftp": float(f1[1]),
+                "ftp_detected": int(cm[1, 1]),
+                "ftp_support": int(support[1]),
+            })
+            for i, name in enumerate(("benign", "ftp", "ssh")):
+                metrics[f"recall_{name}"] = float(recall[i])
+                metrics[f"precision_{name}"] = float(precision[i])
+                metrics[f"f1_{name}"] = float(f1[i])
+            self.history[-1]["confusion_matrix"] = cm.tolist()
+            print("Matrice de confusion globale :\n", cm)
+            print("Balanced Accuracy :", round(100 * recall.mean(), 4), "%")
+            print("F1 Macro global :", round(f1.mean(), 6))
+            print("FTP detectes :", int(cm[1, 1]), "/", int(support[1]))
+
         if not all(
             np.isfinite(v)
             for v in metrics.values()
@@ -780,12 +865,14 @@ class ScaffoldStrategy(Strategy):
         checkpoint = {
 
             "algorithm": "SCAFFOLD",
+            "data_version": self.data_version,
+            "imbalance_mode": self.imbalance_mode,
 
             "round": int(server_round),
 
             "num_agents": self.num_agents,
 
-            "input_dim": get_input_dim(),
+            "input_dim": self.input_dim,
 
             "num_classes": 3,
 
@@ -821,6 +908,8 @@ class ScaffoldStrategy(Strategy):
         report = {
 
             "algorithm": "SCAFFOLD",
+            "data_version": self.data_version,
+            "imbalance_mode": self.imbalance_mode,
 
             "num_agents": self.num_agents,
 

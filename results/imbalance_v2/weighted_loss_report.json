@@ -1,0 +1,78 @@
+{
+    "algorithm": "SCAFFOLD",
+    "data_version": "v2",
+    "imbalance_mode": "weighted_loss",
+    "num_agents": 3,
+    "num_rounds": 2,
+    "local_steps": 20,
+    "local_lr": 0.01,
+    "global_lr": 1.0,
+    "seed": 42,
+    "execution_time_seconds": 4.030302099999972,
+    "history": [
+        {
+            "accuracy": 0.9188145371103534,
+            "balanced_accuracy": 0.4889154663295419,
+            "macro_f1": 0.5302118647887881,
+            "recall_benign": 0.999923770319974,
+            "recall_ftp": 0.0,
+            "recall_ssh": 0.46682262866865165,
+            "precision_ftp": 0.0,
+            "f1_ftp": 0.0,
+            "ftp_detected": 0,
+            "ftp_support": 6,
+            "configuration": "weighted_loss",
+            "round": 1,
+            "validation_loss": 0.2882168669372601,
+            "confusion_matrix": [
+                [
+                    52469,
+                    0,
+                    4
+                ],
+                [
+                    6,
+                    0,
+                    0
+                ],
+                [
+                    5014,
+                    0,
+                    4390
+                ]
+            ]
+        },
+        {
+            "accuracy": 0.9985941211641323,
+            "balanced_accuracy": 0.6654538738575346,
+            "macro_f1": 0.6649572180096123,
+            "recall_benign": 0.9989137270596307,
+            "recall_ftp": 0.0,
+            "recall_ssh": 0.9974478945129732,
+            "precision_ftp": 0.0,
+            "f1_ftp": 0.0,
+            "ftp_detected": 0,
+            "ftp_support": 6,
+            "configuration": "weighted_loss",
+            "round": 2,
+            "validation_loss": 0.1437092958554526,
+            "confusion_matrix": [
+                [
+                    52416,
+                    0,
+                    57
+                ],
+                [
+                    6,
+                    0,
+                    0
+                ],
+                [
+                    24,
+                    0,
+                    9380
+                ]
+            ]
+        }
+    ]
+}

@@ -1,0 +1,4 @@
+,Benign,FTP-BruteForce,SSH-Bruteforce
+Benign,104873,8,2
+FTP-BruteForce,0,10,0
+SSH-Bruteforce,44,0,18765

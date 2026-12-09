@@ -1,0 +1,71 @@
+{
+    "version": "V2",
+    "train_samples": 433172,
+    "active_features": 67,
+    "identical_feature_pairs": [
+        {
+            "feature_1": "Tot Fwd Pkts",
+            "feature_2": "Subflow Fwd Pkts"
+        },
+        {
+            "feature_1": "Tot Bwd Pkts",
+            "feature_2": "Subflow Bwd Pkts"
+        },
+        {
+            "feature_1": "TotLen Fwd Pkts",
+            "feature_2": "Subflow Fwd Byts"
+        },
+        {
+            "feature_1": "TotLen Bwd Pkts",
+            "feature_2": "Subflow Bwd Byts"
+        },
+        {
+            "feature_1": "Fwd Pkt Len Mean",
+            "feature_2": "Fwd Seg Size Avg"
+        },
+        {
+            "feature_1": "Bwd Pkt Len Mean",
+            "feature_2": "Bwd Seg Size Avg"
+        },
+        {
+            "feature_1": "Fwd PSH Flags",
+            "feature_2": "SYN Flag Cnt"
+        }
+    ],
+    "high_correlation_pairs_count": 21,
+    "correlation_threshold": 0.99,
+    "quasi_constant_features": [
+        "FIN Flag Cnt"
+    ],
+    "highly_discriminative_features": [
+        {
+            "class": "FTP-BruteForce",
+            "feature": "Fwd Seg Size Min",
+            "auc": 0.9996132907914727,
+            "discriminative_auc": 0.9996132907914727
+        },
+        {
+            "class": "Benign",
+            "feature": "Fwd Seg Size Min",
+            "auc": 0.00313914212862219,
+            "discriminative_auc": 0.9968608578713778
+        },
+        {
+            "class": "SSH-Bruteforce",
+            "feature": "Fwd Seg Size Min",
+            "auc": 0.9967782242257938,
+            "discriminative_auc": 0.9967782242257938
+        },
+        {
+            "class": "FTP-BruteForce",
+            "feature": "Bwd Pkts/s",
+            "auc": 0.9923228025297324,
+            "discriminative_auc": 0.9923228025297324
+        }
+    ],
+    "mutual_information_sample_size": 10030,
+    "validation_used": false,
+    "test_used": false,
+    "dataset_modified": false,
+    "execution_time_seconds": 35.06283910002094
+}

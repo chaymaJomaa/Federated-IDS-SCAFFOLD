@@ -1,0 +1,39 @@
+{
+    "algorithm": "SCAFFOLD",
+    "version": "V2-B",
+    "imbalance_mode": "weighted_sampling",
+    "num_agents": 3,
+    "input_dim": 67,
+    "train_samples": 433172,
+    "validation_samples": 61883,
+    "test_samples": 123767,
+    "model_exists": true,
+    "partition_integrity_passed": false,
+    "overlaps": [
+        {
+            "comparison": "Train / Validation",
+            "shared_hashes": 35,
+            "exact_shared_profiles": 35,
+            "affected_rows_first": 35,
+            "affected_rows_second": 35
+        },
+        {
+            "comparison": "Train / Test",
+            "shared_hashes": 55,
+            "exact_shared_profiles": 55,
+            "affected_rows_first": 55,
+            "affected_rows_second": 55
+        },
+        {
+            "comparison": "Validation / Test",
+            "shared_hashes": 10,
+            "exact_shared_profiles": 10,
+            "affected_rows_first": 10,
+            "affected_rows_second": 10
+        }
+    ],
+    "test_labels_used": false,
+    "model_retrained": false,
+    "dataset_modified": false,
+    "execution_time_seconds": 3.305282499990426
+}

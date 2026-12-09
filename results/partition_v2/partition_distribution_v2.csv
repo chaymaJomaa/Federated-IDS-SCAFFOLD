@@ -1,0 +1,8 @@
+partition,observations,Benign,FTP-BruteForce,SSH-Bruteforce
+agent_1_train,196833,183657,10,13166
+agent_1_val,20628,17491,2,3135
+agent_2_train,129952,110194,10,19748
+agent_2_val,20628,17491,2,3135
+agent_3_train,106387,73463,10,32914
+agent_3_val,20627,17491,2,3134
+global_test,123767,104948,10,18809

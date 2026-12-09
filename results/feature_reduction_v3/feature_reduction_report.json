@@ -1,0 +1,372 @@
+{
+    "algorithm_planned": "SCAFFOLD",
+    "dataset_modified": false,
+    "test_labels_used": false,
+    "test_predictions_computed": false,
+    "model_trained": false,
+    "configurations": [
+        {
+            "version": "V2",
+            "input_dim": 67,
+            "removed_features": [],
+            "selected_features": [
+                "Protocol",
+                "Flow Duration",
+                "Tot Fwd Pkts",
+                "Tot Bwd Pkts",
+                "TotLen Fwd Pkts",
+                "TotLen Bwd Pkts",
+                "Fwd Pkt Len Max",
+                "Fwd Pkt Len Min",
+                "Fwd Pkt Len Mean",
+                "Fwd Pkt Len Std",
+                "Bwd Pkt Len Max",
+                "Bwd Pkt Len Min",
+                "Bwd Pkt Len Mean",
+                "Bwd Pkt Len Std",
+                "Flow Byts/s",
+                "Flow Pkts/s",
+                "Flow IAT Mean",
+                "Flow IAT Std",
+                "Flow IAT Max",
+                "Flow IAT Min",
+                "Fwd IAT Tot",
+                "Fwd IAT Mean",
+                "Fwd IAT Std",
+                "Fwd IAT Max",
+                "Fwd IAT Min",
+                "Bwd IAT Tot",
+                "Bwd IAT Mean",
+                "Bwd IAT Std",
+                "Bwd IAT Max",
+                "Bwd IAT Min",
+                "Fwd PSH Flags",
+                "Fwd Header Len",
+                "Bwd Header Len",
+                "Fwd Pkts/s",
+                "Bwd Pkts/s",
+                "Pkt Len Min",
+                "Pkt Len Max",
+                "Pkt Len Mean",
+                "Pkt Len Std",
+                "Pkt Len Var",
+                "FIN Flag Cnt",
+                "SYN Flag Cnt",
+                "RST Flag Cnt",
+                "PSH Flag Cnt",
+                "ACK Flag Cnt",
+                "URG Flag Cnt",
+                "ECE Flag Cnt",
+                "Down/Up Ratio",
+                "Pkt Size Avg",
+                "Fwd Seg Size Avg",
+                "Bwd Seg Size Avg",
+                "Subflow Fwd Pkts",
+                "Subflow Fwd Byts",
+                "Subflow Bwd Pkts",
+                "Subflow Bwd Byts",
+                "Init Fwd Win Byts",
+                "Init Bwd Win Byts",
+                "Fwd Act Data Pkts",
+                "Fwd Seg Size Min",
+                "Active Mean",
+                "Active Std",
+                "Active Max",
+                "Active Min",
+                "Idle Mean",
+                "Idle Std",
+                "Idle Max",
+                "Idle Min"
+            ],
+            "partition_statistics": {
+                "agent_1_train": {
+                    "samples": 196833,
+                    "unique_hashes": 196804,
+                    "repeated_hashes": 29
+                },
+                "agent_1_val": {
+                    "samples": 20628,
+                    "unique_hashes": 20627,
+                    "repeated_hashes": 1
+                },
+                "agent_2_train": {
+                    "samples": 129952,
+                    "unique_hashes": 129944,
+                    "repeated_hashes": 8
+                },
+                "agent_2_val": {
+                    "samples": 20628,
+                    "unique_hashes": 20628,
+                    "repeated_hashes": 0
+                },
+                "agent_3_train": {
+                    "samples": 106387,
+                    "unique_hashes": 106379,
+                    "repeated_hashes": 8
+                },
+                "agent_3_val": {
+                    "samples": 20627,
+                    "unique_hashes": 20627,
+                    "repeated_hashes": 0
+                },
+                "global_test": {
+                    "samples": 123767,
+                    "unique_hashes": 123759,
+                    "repeated_hashes": 8
+                }
+            },
+            "train_val_overlap": 35,
+            "train_test_overlap": 55,
+            "val_test_overlap": 10,
+            "agent_train_overlaps": {
+                "agent_1_agent_2": 32,
+                "agent_1_agent_3": 32,
+                "agent_2_agent_3": 15
+            },
+            "split_hash_check_passed": false
+        },
+        {
+            "version": "V3-A",
+            "input_dim": 60,
+            "removed_features": [
+                "Subflow Fwd Pkts",
+                "Subflow Bwd Pkts",
+                "Subflow Fwd Byts",
+                "Subflow Bwd Byts",
+                "Fwd Seg Size Avg",
+                "Bwd Seg Size Avg",
+                "Fwd PSH Flags"
+            ],
+            "selected_features": [
+                "Protocol",
+                "Flow Duration",
+                "Tot Fwd Pkts",
+                "Tot Bwd Pkts",
+                "TotLen Fwd Pkts",
+                "TotLen Bwd Pkts",
+                "Fwd Pkt Len Max",
+                "Fwd Pkt Len Min",
+                "Fwd Pkt Len Mean",
+                "Fwd Pkt Len Std",
+                "Bwd Pkt Len Max",
+                "Bwd Pkt Len Min",
+                "Bwd Pkt Len Mean",
+                "Bwd Pkt Len Std",
+                "Flow Byts/s",
+                "Flow Pkts/s",
+                "Flow IAT Mean",
+                "Flow IAT Std",
+                "Flow IAT Max",
+                "Flow IAT Min",
+                "Fwd IAT Tot",
+                "Fwd IAT Mean",
+                "Fwd IAT Std",
+                "Fwd IAT Max",
+                "Fwd IAT Min",
+                "Bwd IAT Tot",
+                "Bwd IAT Mean",
+                "Bwd IAT Std",
+                "Bwd IAT Max",
+                "Bwd IAT Min",
+                "Fwd Header Len",
+                "Bwd Header Len",
+                "Fwd Pkts/s",
+                "Bwd Pkts/s",
+                "Pkt Len Min",
+                "Pkt Len Max",
+                "Pkt Len Mean",
+                "Pkt Len Std",
+                "Pkt Len Var",
+                "FIN Flag Cnt",
+                "SYN Flag Cnt",
+                "RST Flag Cnt",
+                "PSH Flag Cnt",
+                "ACK Flag Cnt",
+                "URG Flag Cnt",
+                "ECE Flag Cnt",
+                "Down/Up Ratio",
+                "Pkt Size Avg",
+                "Init Fwd Win Byts",
+                "Init Bwd Win Byts",
+                "Fwd Act Data Pkts",
+                "Fwd Seg Size Min",
+                "Active Mean",
+                "Active Std",
+                "Active Max",
+                "Active Min",
+                "Idle Mean",
+                "Idle Std",
+                "Idle Max",
+                "Idle Min"
+            ],
+            "partition_statistics": {
+                "agent_1_train": {
+                    "samples": 196833,
+                    "unique_hashes": 196804,
+                    "repeated_hashes": 29
+                },
+                "agent_1_val": {
+                    "samples": 20628,
+                    "unique_hashes": 20627,
+                    "repeated_hashes": 1
+                },
+                "agent_2_train": {
+                    "samples": 129952,
+                    "unique_hashes": 129944,
+                    "repeated_hashes": 8
+                },
+                "agent_2_val": {
+                    "samples": 20628,
+                    "unique_hashes": 20628,
+                    "repeated_hashes": 0
+                },
+                "agent_3_train": {
+                    "samples": 106387,
+                    "unique_hashes": 106379,
+                    "repeated_hashes": 8
+                },
+                "agent_3_val": {
+                    "samples": 20627,
+                    "unique_hashes": 20627,
+                    "repeated_hashes": 0
+                },
+                "global_test": {
+                    "samples": 123767,
+                    "unique_hashes": 123759,
+                    "repeated_hashes": 8
+                }
+            },
+            "train_val_overlap": 35,
+            "train_test_overlap": 55,
+            "val_test_overlap": 10,
+            "agent_train_overlaps": {
+                "agent_1_agent_2": 32,
+                "agent_1_agent_3": 32,
+                "agent_2_agent_3": 15
+            },
+            "split_hash_check_passed": false
+        },
+        {
+            "version": "V3-B",
+            "input_dim": 59,
+            "removed_features": [
+                "Subflow Fwd Pkts",
+                "Subflow Bwd Pkts",
+                "Subflow Fwd Byts",
+                "Subflow Bwd Byts",
+                "Fwd Seg Size Avg",
+                "Bwd Seg Size Avg",
+                "Fwd PSH Flags",
+                "Fwd Seg Size Min"
+            ],
+            "selected_features": [
+                "Protocol",
+                "Flow Duration",
+                "Tot Fwd Pkts",
+                "Tot Bwd Pkts",
+                "TotLen Fwd Pkts",
+                "TotLen Bwd Pkts",
+                "Fwd Pkt Len Max",
+                "Fwd Pkt Len Min",
+                "Fwd Pkt Len Mean",
+                "Fwd Pkt Len Std",
+                "Bwd Pkt Len Max",
+                "Bwd Pkt Len Min",
+                "Bwd Pkt Len Mean",
+                "Bwd Pkt Len Std",
+                "Flow Byts/s",
+                "Flow Pkts/s",
+                "Flow IAT Mean",
+                "Flow IAT Std",
+                "Flow IAT Max",
+                "Flow IAT Min",
+                "Fwd IAT Tot",
+                "Fwd IAT Mean",
+                "Fwd IAT Std",
+                "Fwd IAT Max",
+                "Fwd IAT Min",
+                "Bwd IAT Tot",
+                "Bwd IAT Mean",
+                "Bwd IAT Std",
+                "Bwd IAT Max",
+                "Bwd IAT Min",
+                "Fwd Header Len",
+                "Bwd Header Len",
+                "Fwd Pkts/s",
+                "Bwd Pkts/s",
+                "Pkt Len Min",
+                "Pkt Len Max",
+                "Pkt Len Mean",
+                "Pkt Len Std",
+                "Pkt Len Var",
+                "FIN Flag Cnt",
+                "SYN Flag Cnt",
+                "RST Flag Cnt",
+                "PSH Flag Cnt",
+                "ACK Flag Cnt",
+                "URG Flag Cnt",
+                "ECE Flag Cnt",
+                "Down/Up Ratio",
+                "Pkt Size Avg",
+                "Init Fwd Win Byts",
+                "Init Bwd Win Byts",
+                "Fwd Act Data Pkts",
+                "Active Mean",
+                "Active Std",
+                "Active Max",
+                "Active Min",
+                "Idle Mean",
+                "Idle Std",
+                "Idle Max",
+                "Idle Min"
+            ],
+            "partition_statistics": {
+                "agent_1_train": {
+                    "samples": 196833,
+                    "unique_hashes": 196804,
+                    "repeated_hashes": 29
+                },
+                "agent_1_val": {
+                    "samples": 20628,
+                    "unique_hashes": 20627,
+                    "repeated_hashes": 1
+                },
+                "agent_2_train": {
+                    "samples": 129952,
+                    "unique_hashes": 129944,
+                    "repeated_hashes": 8
+                },
+                "agent_2_val": {
+                    "samples": 20628,
+                    "unique_hashes": 20628,
+                    "repeated_hashes": 0
+                },
+                "agent_3_train": {
+                    "samples": 106387,
+                    "unique_hashes": 106379,
+                    "repeated_hashes": 8
+                },
+                "agent_3_val": {
+                    "samples": 20627,
+                    "unique_hashes": 20627,
+                    "repeated_hashes": 0
+                },
+                "global_test": {
+                    "samples": 123767,
+                    "unique_hashes": 123759,
+                    "repeated_hashes": 8
+                }
+            },
+            "train_val_overlap": 35,
+            "train_test_overlap": 55,
+            "val_test_overlap": 10,
+            "agent_train_overlaps": {
+                "agent_1_agent_2": 32,
+                "agent_1_agent_3": 32,
+                "agent_2_agent_3": 15
+            },
+            "split_hash_check_passed": false
+        }
+    ],
+    "execution_time_seconds": 8.242331800051033
+}

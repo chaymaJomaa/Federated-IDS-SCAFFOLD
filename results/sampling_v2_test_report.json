@@ -1,0 +1,72 @@
+{
+    "version": "V2",
+    "method": "WeightedRandomSampler",
+    "sampling_alpha": 0.5,
+    "batch_size": 1024,
+    "test_batches": 20,
+    "dataset_modified": false,
+    "validation_modified": false,
+    "test_modified": false,
+    "agents": [
+        {
+            "agent_id": 1,
+            "original_distribution": [
+                183657,
+                10,
+                13166
+            ],
+            "uniform_sampling": [
+                19137,
+                0,
+                1343
+            ],
+            "weighted_sampling": [
+                16145,
+                103,
+                4232
+            ],
+            "uniform_ftp_batches": 0,
+            "weighted_ftp_batches": 20
+        },
+        {
+            "agent_id": 2,
+            "original_distribution": [
+                110194,
+                10,
+                19748
+            ],
+            "uniform_sampling": [
+                17397,
+                1,
+                3082
+            ],
+            "weighted_sampling": [
+                14212,
+                135,
+                6133
+            ],
+            "uniform_ftp_batches": 1,
+            "weighted_ftp_batches": 20
+        },
+        {
+            "agent_id": 3,
+            "original_distribution": [
+                73463,
+                10,
+                32914
+            ],
+            "uniform_sampling": [
+                14145,
+                0,
+                6335
+            ],
+            "weighted_sampling": [
+                12162,
+                135,
+                8183
+            ],
+            "uniform_ftp_batches": 0,
+            "weighted_ftp_batches": 20
+        }
+    ]
+}

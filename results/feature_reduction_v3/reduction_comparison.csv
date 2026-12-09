@@ -1,0 +1,4 @@
+version,input_dim,train_val_overlap,train_test_overlap,val_test_overlap,split_hash_check_passed
+V2,67,35,55,10,False
+V3-A,60,35,55,10,False
+V3-B,59,35,55,10,False

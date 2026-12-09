@@ -1,0 +1,18 @@
+{
+    "algorithm": "SCAFFOLD",
+    "data_version": "v2",
+    "imbalance_mode": "weighted_loss",
+    "run_id": "run01",
+    "num_agents": 3,
+    "input_dim": 67,
+    "configured_rounds": 20,
+    "aggregated_rounds": 20,
+    "completed_rounds": 20,
+    "local_steps": 250,
+    "local_lr": 0.01,
+    "global_lr": 1.0,
+    "execution_time_seconds": 78.79640590003692,
+    "upload_bytes": 8418720,
+    "download_bytes": 16837440,
+    "global_test_used": false
+}

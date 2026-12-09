@@ -1,0 +1,24 @@
+{
+    "version": "V2",
+    "algorithm": "SCAFFOLD",
+    "input_dim": 67,
+    "num_classes": 3,
+    "trainable_parameters": 17539,
+    "class_weights": [
+        0.026312584057450294,
+        2.911532402038574,
+        0.06215512007474899
+    ],
+    "weighted_loss": true,
+    "local_steps": 20,
+    "device": "cuda",
+    "delta_weight_norm": 0.4259336397467576,
+    "delta_control_norm": 2.1296681972354174,
+    "metrics": {
+        "train_loss": 0.5828128576278686,
+        "train_accuracy": 0.7927734375,
+        "local_steps": 20,
+        "processed_samples": 20480
+    },
+    "execution_time_seconds": 5.101115499972366
+}

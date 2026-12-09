@@ -139,7 +139,8 @@ def train_scaffold(
     local_control,
     device,
     local_steps=250,
-    learning_rate=0.01
+    learning_rate=0.01,
+    class_weights=None
 ):
 
     if local_steps <= 0:

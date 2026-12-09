@@ -1,0 +1,40 @@
+{
+    "version": "V2",
+    "algorithm": "SCAFFOLD",
+    "weighting_method": "Square root inverse frequency",
+    "alpha": 0.5,
+    "num_agents": 3,
+    "train_samples": 433172,
+    "global_class_counts": [
+        367314,
+        30,
+        65828
+    ],
+    "class_weights": [
+        0.026312584057450294,
+        2.911532402038574,
+        0.06215512007474899
+    ],
+    "local_class_counts": [
+        [
+            183657,
+            10,
+            13166
+        ],
+        [
+            110194,
+            10,
+            19748
+        ],
+        [
+            73463,
+            10,
+            32914
+        ]
+    ],
+    "weight_source": "Training partitions only",
+    "synthetic_data_generated": false,
+    "gpu_test": true,
+    "weighted_loss_test": true,
+    "backward_test": true
+}

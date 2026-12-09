@@ -1,0 +1,4 @@
+comparison,shared_hashes,exact_shared_profiles,affected_rows_first,affected_rows_second
+Train / Validation,35,35,35,35
+Train / Test,55,55,55,55
+Validation / Test,10,10,10,10

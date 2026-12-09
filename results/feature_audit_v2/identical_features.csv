@@ -1,0 +1,8 @@
+feature_1,feature_2
+Tot Fwd Pkts,Subflow Fwd Pkts
+Tot Bwd Pkts,Subflow Bwd Pkts
+TotLen Fwd Pkts,Subflow Fwd Byts
+TotLen Bwd Pkts,Subflow Bwd Byts
+Fwd Pkt Len Mean,Fwd Seg Size Avg
+Bwd Pkt Len Mean,Bwd Seg Size Avg
+Fwd PSH Flags,SYN Flag Cnt
